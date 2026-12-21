@@ -1,0 +1,60 @@
+{# Página inicial. O gancho display_central roda dentro de <table class="central">: o nova.css
+   desfaz essa tabela. A busca é a do GLPI; o nova.js põe o título e o rótulo antes dela e leva os lembretes para o menu. #}
+{% macro lista(chamados, nome) %}
+<table class="pa-lista" aria-label="{{ nome }}">
+    <thead><tr><th scope="col">Chamado</th><th scope="col">Situação</th><th scope="col">Técnico</th><th scope="col">Atualizado</th><th scope="col">Número</th></tr></thead>
+    <tbody>
+    {% for chamado in chamados %}
+        <tr>
+            <th scope="row"><a href="{{ chamado.url }}">{{ chamado.name }}</a><small>Aberto em {{ chamado.opened }}, prioridade {{ chamado.priority }}</small></th>
+            <td><span class="pa-situacao"><i class="itilstatus {{ chamado.status_key }}" aria-hidden="true"></i>{{ chamado.status }}</span></td>
+            <td>{{ chamado.technician ?: (chamado.group ? '' : 'A definir') }}{% if chamado.group %}<small>{{ chamado.group }}</small>{% endif %}</td>
+            <td>{{ chamado.updated }}</td>
+            <td>{{ chamado.id }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endmacro %}
+<tr class="pa-linha"><td class="pa-celula">
+    {% if title %}<h1 class="pa-titulo">{{ title }}</h1>{% endif %}
+    {% if open_url %}<div class="pa-abrir"><a href="{{ open_url }}">Abrir chamado</a></div>{% endif %}
+    {% if has_search %}<label class="pa-rotulo" for="search-input">Pesquise formulários e artigos de ajuda</label>{% endif %}
+    <div class="pa-conteudo{{ can_open ? '' : ' pa-sem-catalogo' }}">
+        {% if notice %}
+            <section class="pa-aviso" data-tipo="{{ notice.alert ? 'alert' : 'info' }}" aria-label="{{ notice.label }}">
+                <p><strong>{{ notice.label }}:</strong> {{ notice.text }}</p>
+            </section>
+        {% endif %}
+        {% if review %}
+            <section class="pa-conferir" aria-labelledby="pa-conferir">
+                <div>
+                    <h2 id="pa-conferir">Confira a solução do chamado&nbsp;{{ review.id }}</h2>
+                    <p>{{ review.name }}{% if review.solved %}. Solucionado em {{ review.solved }}.{% endif %}</p>
+                </div>
+                <a class="pa-botao" href="{{ review.url }}">Conferir solução</a>
+            </section>
+        {% endif %}
+        {% if reminders %}
+            <section class="pa-lembretes" aria-labelledby="pa-lembretes">
+                <h2 id="pa-lembretes">{{ reminders|length > 1 ? 'Lembretes' : 'Lembrete' }} para todos</h2>
+                {% for reminder in reminders %}<a href="{{ reminder.url }}">{{ reminder.name }}</a>{% endfor %}
+            </section>
+        {% endif %}
+        {% if ongoing %}
+            <section class="pa-chamados" aria-labelledby="pa-andamento">
+                <div class="pa-chamados-topo">
+                    <h2 id="pa-andamento">{{ ongoing.total == 0 ? 'Nenhum chamado em andamento' : (ongoing.total == 1 ? '1 chamado em andamento' : ongoing.total ~ ' chamados em andamento') }}</h2>
+                    <a href="{{ all_url }}">Ver todos os seus chamados</a>
+                </div>
+                {% if ongoing.rows %}{{ _self.lista(ongoing.rows, 'Chamados em andamento') }}{% endif %}
+            </section>
+        {% endif %}
+        {% if solved and solved.rows %}
+            <section class="pa-chamados" aria-labelledby="pa-solucionados">
+                <h2 id="pa-solucionados" class="pa-menor">Solucionados</h2>
+                {{ _self.lista(solved.rows, 'Chamados solucionados') }}
+            </section>
+        {% endif %}
+    </div>
+</td></tr>

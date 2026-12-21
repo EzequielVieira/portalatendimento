@@ -1,0 +1,8 @@
+/* Tema Nova 364: só cores e logo. O desenho está em nova.css. */
+body.helpdesk {
+    --pa-marinho: #121040; --pa-tinta: #121040; --pa-destaque: #a4cd39; --pa-destaque-texto: var(--pa-marinho); --pa-destaque-suave: #edf5d8;
+    --pa-lateral: #121040; --pa-lateral-texto: #fff;
+    --pa-abrir: #a4cd39; --pa-abrir-texto: #121040;
+    --pa-logo: url("nova364.png"); --pa-logo-proporcao: 779 / 645;
+}
+html[data-glpi-theme-dark="1"] body.helpdesk { --pa-destaque-suave: #26301a; }
