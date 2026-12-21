@@ -53,7 +53,7 @@ O aviso aparece para todos que usam o portal. Para um público específico, use 
 
 ## Bom saber
 
-- Em contas compartilhadas (praça, cabine), o nome no título é o da conta.
+- Em contas compartilhadas, o nome no título é o da conta.
 - O visual do plugin vale por cima do CSS escrito em **Customização de IU** da entidade. Para manter uma regra sua nesta
   página, use `!important`.
 - Os itens tirados do menu estão em `src/Menu.php`.
