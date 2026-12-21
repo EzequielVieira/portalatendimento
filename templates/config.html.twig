@@ -1,11 +1,71 @@
 {# Página de configuração, dentro do GLPI (computador). #}
+{% set rand = random() %}
 <div class="container-xl">
+<div class="card mb-3">
+    <div class="card-header"><h2 class="card-title">Tema de cada entidade</h2></div>
+    <div class="card-body">
+        <p class="text-muted">Quem abre chamados vê o tema da entidade em que está trabalhando. Uma entidade fora da lista usa o tema da entidade acima dela; se nenhuma tiver tema, vale {{ default }}.</p>
+        {% if themes %}
+            <form method="post" action="{{ action }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                <table class="table">
+                    <thead><tr><th scope="col">Entidade</th><th scope="col">Tema</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr></thead>
+                    <tbody>
+                    {% for row in themes %}
+                        <tr>
+                            <td>{{ row.entity }}</td>
+                            <td>{{ row.theme }}</td>
+                            <td class="text-end"><button type="submit" name="remove_theme" value="{{ row.id }}" class="btn btn-sm btn-outline-secondary" aria-label="Remover o tema de {{ row.entity }}">Remover</button></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </form>
+        {% endif %}
+        <form method="post" action="{{ action }}" class="row g-3 align-items-end">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <div class="col-md-6">
+                <label class="form-label" for="dropdown_entities_id{{ rand }}">Entidade</label>
+                {{ 'Entity'|itemtype_dropdown({'name': 'entities_id', 'value': 0, 'rand': rand, 'width': '100%', 'display_emptychoice': false}) }}
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="pa-theme">Tema</label>
+                <select class="form-select" id="pa-theme" name="theme">
+                    {% for key, label in options %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2"><button type="submit" name="save_theme" value="1" class="btn btn-primary w-100">Aplicar</button></div>
+        </form>
+    </div>
+</div>
+<form method="post" action="{{ action }}" class="card mb-3">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <div class="card-header"><h2 class="card-title">Menu e página inicial</h2></div>
+    <div class="card-body">
+        <p class="text-muted">Marque o que aparece no portal, em todos os temas. Desmarcar só esconde: quem tem o endereço da página continua entrando. Para bloquear, use os direitos do perfil.</p>
+        <div class="row g-3">
+            {% for title, items in groups %}
+                <fieldset class="col-md-6">
+                    <legend class="form-label">{{ title }}</legend>
+                    {% for key, label in items %}
+                        <label class="form-check">
+                            <input class="form-check-input" type="checkbox" name="shown[]" value="{{ key }}"{{ key in hidden ? '' : ' checked' }}>
+                            <span class="form-check-label">{{ label }}</span>
+                        </label>
+                    {% endfor %}
+                </fieldset>
+            {% endfor %}
+        </div>
+        <small class="form-hint">Um item marcado só aparece para quem tem direito a ele. A busca da página inicial é ligada ou desligada na entidade.</small>
+    </div>
+    <div class="card-footer"><button type="submit" name="save_shown" value="1" class="btn btn-primary">Salvar</button></div>
+</form>
 <form method="post" action="{{ action }}" class="card">
     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
-    <div class="card-header"><h2 class="card-title">Portal de Atendimento</h2></div>
+    <div class="card-header"><h2 class="card-title">Aviso do gestor</h2></div>
     <div class="card-body">
         <fieldset>
-            <legend class="fs-3 fw-bold">Aviso na página inicial</legend>
+            <legend class="visually-hidden">Aviso na página inicial</legend>
             <p class="text-muted">Aparece no topo do portal, para todos que abrem chamados. Diga o que houve, onde, e até quando.</p>
             {% if state == 'live' %}
                 <p><span class="badge bg-green text-white">No ar</span></p>

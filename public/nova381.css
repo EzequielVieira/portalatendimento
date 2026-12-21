@@ -1,0 +1,8 @@
+/* Tema Nova 381: só cores e logo. O desenho está em nova.css. */
+body.helpdesk {
+    --pa-marinho: #161040; --pa-tinta: #161040; --pa-destaque: #ee8122; --pa-destaque-texto: var(--pa-marinho); --pa-destaque-suave: #fcebdb;
+    --pa-lateral: #ee8122; --pa-lateral-texto: #161040;
+    --pa-abrir: #161040; --pa-abrir-texto: #fff;
+    --pa-logo: url("nova381.png"); --pa-logo-proporcao: 385 / 319;
+}
+html[data-glpi-theme-dark="1"] body.helpdesk { --pa-destaque-suave: #3a2414; }

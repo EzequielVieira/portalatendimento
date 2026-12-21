@@ -1,0 +1,9 @@
+/* Tema NovaRodovias, o padrão: só cores, fonte e logo. O desenho está em nova.css. */
+body.helpdesk {
+    --pa-marinho: #161040; --pa-tinta: #161040; --pa-destaque: #3b29ff; --pa-destaque-texto: #fff; --pa-destaque-suave: #ececf4;
+    --pa-lateral: #161040; --pa-lateral-texto: #fff;
+    --pa-abrir: #fff; --pa-abrir-texto: #161040;
+    --pa-fonte: "Barlow Semi Condensed", Arial, sans-serif;
+    --pa-logo: url("novarodovias.png"); --pa-logo-proporcao: 1024 / 612; --pa-logo-mescla: lighten; /* o fundo do PNG some na barra */
+}
+html[data-glpi-theme-dark="1"] body.helpdesk { --pa-destaque-suave: #25224a; --pa-marca: #9a90ff; }
