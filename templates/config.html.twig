@@ -1,0 +1,44 @@
+{# Página de configuração, dentro do GLPI (computador). #}
+<div class="container-xl">
+<form method="post" action="{{ action }}" class="card">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <div class="card-header"><h2 class="card-title">Portal de Atendimento</h2></div>
+    <div class="card-body">
+        <fieldset>
+            <legend class="fs-3 fw-bold">Aviso na página inicial</legend>
+            <p class="text-muted">Aparece no topo do portal, para todos que abrem chamados. Diga o que houve, onde, e até quando.</p>
+            {% if state == 'live' %}
+                <p><span class="badge bg-green text-white">No ar</span></p>
+            {% elseif state == 'expired' %}
+                <p><span class="badge bg-secondary text-white">Vencido</span> Não aparece no portal. Mude a validade para publicar de novo.</p>
+            {% endif %}
+            <div class="mb-3">
+                <label class="form-label" for="pa-text">Aviso</label>
+                <textarea class="form-control" id="pa-text" name="notice_text" rows="3" maxlength="{{ max_length }}"
+                    placeholder="Internet da praça 3 fora do ar. Já estamos resolvendo; não é preciso abrir chamado." aria-describedby="pa-text-help">{{ text }}</textarea>
+                <small class="form-hint" id="pa-text-help">Até {{ max_length }} caracteres, sem formatação. Se houver previsão de retorno, escreva no texto.</small>
+            </div>
+            <div class="mb-3">
+                <span class="form-label" id="pa-level">Tipo</span>
+                <div role="radiogroup" aria-labelledby="pa-level">
+                    {% for key, label in levels %}
+                        <label class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="notice_level" value="{{ key }}"{{ key == level ? ' checked' }}>
+                            <span class="form-check-label">{{ label }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="mb-0">
+                <label class="form-label" for="pa-until">Mostrar até</label>
+                <input class="form-control w-auto" type="datetime-local" id="pa-until" name="notice_until" value="{{ until }}" aria-describedby="pa-until-help">
+                <small class="form-hint" id="pa-until-help">Depois disso o aviso some sozinho. Em branco, vale até o fim de hoje. Quem abre chamados não vê esta data.</small>
+            </div>
+        </fieldset>
+    </div>
+    <div class="card-footer d-flex gap-2">
+        <button type="submit" name="save" value="1" class="btn btn-primary">Salvar</button>
+        {% if state != 'none' %}<button type="submit" name="remove" value="1" class="btn btn-outline-secondary">Remover aviso</button>{% endif %}
+    </div>
+</form>
+</div>
